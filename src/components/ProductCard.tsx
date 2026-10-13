@@ -3,19 +3,24 @@ import type { Product } from "../types/Product.js";
 
 function ProductCard({
   product,
-  addToCart
+  addToCart,
+  toggleFavorite,
+  isFavorite
 }: {
   product: Product;
   addToCart: (product: Product, quantity: number) => void;
+  toggleFavorite: (id: number) => void;
+  isFavorite: boolean;
 }) {
   
   const [quantity, setQuantity] = useState(1);
   
   return(
-  <article>
+  <article>    
+    <img src={product.image} alt={product.name} />
+    
     <p>{product.name}</p>
     <p>{product.price}</p>
-    <img src={product.image} alt={product.name} />
     <p>{[1, 2, 3, 4, 5].map((star) => (
     star <= product.rating ? "⭐" : null
     ))}</p>
@@ -25,6 +30,9 @@ function ProductCard({
       {quantity}
     <button onClick={() => quantity > 1 ? setQuantity(quantity - 1) : null}>-</button></p>
     <button onClick={() => addToCart(product, quantity)}>Add to Cart</button>
+    <button onClick={() => toggleFavorite(product.id)}>
+      {isFavorite ? "♥" : "♡"}
+    </button>
   </article>  
   );
 }

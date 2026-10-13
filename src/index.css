@@ -109,3 +109,16 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.product-filter {
+  display: grid;
+  grid-template-columns: 520px 300px 300px;
+  
+}
+
+.product-display {
+  padding-top: 50px;
+  padding-bottom: 50px;
+  display: grid;
+  grid-template-columns: 350px 350px 350px;
+}

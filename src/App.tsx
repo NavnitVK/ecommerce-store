@@ -9,6 +9,19 @@ import type { CartItem } from "./types/CartItem.js";
 function App() {
 
 const [cart, setCart] = useState<CartItem[]>([]);
+const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
+
+function toggleFavorite(id: number) {
+  setFavoriteIds((previousFavorites) => {
+    if (previousFavorites.includes(id)) {
+      return previousFavorites.filter(
+        (favoriteId) => favoriteId !== id
+      );
+    }
+
+    return [...previousFavorites, id];
+  });
+}
 
 function addToCart(product: Product,      quantity: number) {
     setCart((previousCart) => {
@@ -89,7 +102,12 @@ function decreaseQuantity(id: number) {
   return (
     <><h1>My Store</h1>
     <Header />
-    <ProductList addToCart={addToCart} />
+    <ProductList 
+      addToCart={addToCart}
+      toggleFavorite={toggleFavorite}
+      favoriteIds={favoriteIds}
+
+     />
     <Cart 
       cart={cart}
       removeFromCart={removeFromCart}

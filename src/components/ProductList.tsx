@@ -2,7 +2,15 @@ import { useState } from "react";
 import type { Product } from "../types/Product.js";
 import ProductCard from "./ProductCard.js";
 
-function ProductList({ addToCart }: { addToCart: (product: Product, quantity: number) => void }) {
+function ProductList({
+  addToCart,
+  toggleFavorite,
+  favoriteIds
+  }: {
+  addToCart: (product: Product, quantity: number) => void;
+  toggleFavorite: (id: number) => void; 
+  favoriteIds: number[];
+  }) {
 
 const [searchTerm, setSearchTerm] = useState("");
 const [selectedCategory, setSelectedCategory] = useState("all");
@@ -73,6 +81,7 @@ const products: Product[] = [
   return (
     <>
     <h2>Products</h2>
+    <div className="product-filter">
     <input
       type="text"
       placeholder="Search products..."
@@ -99,6 +108,8 @@ const products: Product[] = [
       <option value="name-az">Name: A → Z</option>
       <option value="name-za">Name: Z → A</option>
     </select>
+    </div>
+    <div className="product-display">
     {filteredProducts.length === 0 ? (
       <p>No products found.</p>
     ) : (
@@ -107,11 +118,14 @@ const products: Product[] = [
           key={product.id}
           product={product}
           addToCart={addToCart}
-        />
-      
+          toggleFavorite={toggleFavorite}
+          isFavorite={favoriteIds.includes(product.id)}        
+        />     
       ))
     )}
+    </div>
     </>
+    
   );
 }
 
