@@ -1,11 +1,17 @@
-function Header() {
+function Header({
+  onNavigate
+}: {
+  onNavigate: (page: string) => void;
+}) {
   return (
     <ul>
-      <li>Home</li>
-      <li>Products</li>
-      <li>Categories</li>
-      <li>Cart</li>
+      <li onClick={() => onNavigate("home")}>Home</li>
+      <li onClick={() => onNavigate("products")}>Products</li>
+      <li onClick={() => onNavigate("categories")}>Categories</li>
+      <li onClick={() => onNavigate("cart")}>Cart</li>
+      <li onClick={() => onNavigate("favorites")}>Favorites</li>
     </ul>
   );
 }
+
 export default Header;

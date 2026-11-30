@@ -1,15 +1,17 @@
 import { useState } from "react";
-import Header
- from "./components/Header.js";
+import Header from "./components/Header.js";
 import ProductList from "./components/ProductList.js";
 import Cart from "./components/Cart.js";
 import type { Product } from "./types/Product.js";
 import type { CartItem } from "./types/CartItem.js";
+import Favorites from "./components/Favorites.js";
+import { products } from "./data/products.js";
 
 function App() {
 
 const [cart, setCart] = useState<CartItem[]>([]);
 const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
+const [activePage, setActivePage] = useState("home");
 
 function toggleFavorite(id: number) {
   setFavoriteIds((previousFavorites) => {
@@ -100,20 +102,36 @@ function decreaseQuantity(id: number) {
 }
 
   return (
-    <><h1>My Store</h1>
-    <Header />
-    <ProductList 
+  <>
+    <h1>My Store</h1>
+    <Header onNavigate={setActivePage} />
+    {activePage === "home" && (
+    <ProductList
       addToCart={addToCart}
       toggleFavorite={toggleFavorite}
       favoriteIds={favoriteIds}
-
-     />
+    />
+    )}
+    {activePage === "cart" && (
     <Cart 
       cart={cart}
       removeFromCart={removeFromCart}
       increaseQuantity={increaseQuantity}
-      decreaseQuantity={decreaseQuantity} />
-    </>
+      decreaseQuantity={decreaseQuantity} 
+    />
+    )}
+    {activePage === "favorites" && (
+    <Favorites
+      products={products}
+      favoriteIds={favoriteIds}
+      addToCart={addToCart}
+      toggleFavorite={toggleFavorite}
+    />
+    )}
+     
+  </>
+
+   
   
   );
 }
