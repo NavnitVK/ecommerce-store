@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect,useState } from "react";
 import Header from "./components/Header.js";
 import ProductList from "./components/ProductList.js";
 import Cart from "./components/Cart.js";
@@ -10,7 +10,13 @@ import { products } from "./data/products.js";
 function App() {
 
 const [cart, setCart] = useState<CartItem[]>([]);
-const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
+const [favoriteIds, setFavoriteIds] = useState<number[]>(() => {
+  const saved = localStorage.getItem("favoriteIds");
+  return saved ? JSON.parse(saved) : [];
+});
+useEffect(() => {
+  localStorage.setItem("favoriteIds", JSON.stringify(favoriteIds));
+}, [favoriteIds]);
 const [activePage, setActivePage] = useState("home");
 
 function toggleFavorite(id: number) {
