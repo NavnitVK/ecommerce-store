@@ -9,7 +9,10 @@ import { products } from "./data/products.js";
 
 function App() {
 
-const [cart, setCart] = useState<CartItem[]>([]);
+const [cart, setCart] = useState<CartItem[]>(() => {
+  const saved = localStorage.getItem("cart");
+  return saved ? JSON.parse(saved) : [];
+});
 const [favoriteIds, setFavoriteIds] = useState<number[]>(() => {
   const saved = localStorage.getItem("favoriteIds");
   return saved ? JSON.parse(saved) : [];
@@ -17,6 +20,9 @@ const [favoriteIds, setFavoriteIds] = useState<number[]>(() => {
 useEffect(() => {
   localStorage.setItem("favoriteIds", JSON.stringify(favoriteIds));
 }, [favoriteIds]);
+useEffect(() => {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}, [cart]);
 const [activePage, setActivePage] = useState("home");
 
 function toggleFavorite(id: number) {
