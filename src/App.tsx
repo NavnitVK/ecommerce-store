@@ -6,6 +6,7 @@ import type { Product } from "./types/Product.js";
 import type { CartItem } from "./types/CartItem.js";
 import Favorites from "./components/Favorites.js";
 import { products } from "./data/products.js";
+import ProductDetails from "./components/ProductDetails.js";
 
 function App() {
 
@@ -24,6 +25,7 @@ useEffect(() => {
   localStorage.setItem("cart", JSON.stringify(cart));
 }, [cart]);
 const [activePage, setActivePage] = useState("home");
+const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
 function toggleFavorite(id: number) {
   setFavoriteIds((previousFavorites) => {
@@ -122,8 +124,15 @@ function decreaseQuantity(id: number) {
       addToCart={addToCart}
       toggleFavorite={toggleFavorite}
       favoriteIds={favoriteIds}
+      onViewDetails={setSelectedProduct}
     />
     )}
+    
+    {selectedProduct && (
+    <ProductDetails product={selectedProduct}
+    />
+    )}
+
     {activePage === "cart" && (
     <Cart 
       cart={cart}
@@ -141,9 +150,7 @@ function decreaseQuantity(id: number) {
     />
     )}
      
-  </>
-
-   
+  </>  
   
   );
 }

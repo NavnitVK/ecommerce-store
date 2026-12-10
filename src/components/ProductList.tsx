@@ -6,11 +6,13 @@ import { products } from "../data/products.js";
 function ProductList({
   addToCart,
   toggleFavorite,
-  favoriteIds
+  favoriteIds,
+  onViewDetails
   }: {
   addToCart: (product: Product, quantity: number) => void;
   toggleFavorite: (id: number) => void; 
   favoriteIds: number[];
+  onViewDetails: (product: Product) => void;
   }) {
 
 const [searchTerm, setSearchTerm] = useState("");
@@ -92,7 +94,8 @@ const [sortOption, setSortOption] = useState("default");
           product={product}
           addToCart={addToCart}
           toggleFavorite={toggleFavorite}
-          isFavorite={favoriteIds.includes(product.id)}        
+          isFavorite={favoriteIds.includes(product.id)}
+          onViewDetails={onViewDetails}        
         />     
       ))
     )}

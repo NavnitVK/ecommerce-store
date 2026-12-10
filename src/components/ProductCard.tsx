@@ -5,12 +5,14 @@ function ProductCard({
   product,
   addToCart,
   toggleFavorite,
-  isFavorite
+  isFavorite,
+  onViewDetails
 }: {
   product: Product;
   addToCart: (product: Product, quantity: number) => void;
   toggleFavorite: (id: number) => void;
   isFavorite: boolean;
+  onViewDetails: (product: Product) => void;
 }) {
   
   const [quantity, setQuantity] = useState(1);
@@ -19,7 +21,9 @@ function ProductCard({
   <article>    
     <img src={product.image} alt={product.name} />
     
-    <p>{product.name}</p>
+    <button onClick={() => onViewDetails(product)}>
+      {product.name}
+    </button>
     <p>{product.price}</p>
     <p>{[1, 2, 3, 4, 5].map((star) => (
     star <= product.rating ? "⭐" : null

@@ -6,4 +6,5 @@ export type Product = {
   rating: number;
   reviews: number;
   category: string;
+  description: string;
 };
