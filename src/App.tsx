@@ -119,19 +119,24 @@ function decreaseQuantity(id: number) {
   <>
     <h1>My Store</h1>
     <Header onNavigate={setActivePage} />
-    {activePage === "home" && (
+    {activePage === "home" && !selectedProduct && (
     <ProductList
       addToCart={addToCart}
       toggleFavorite={toggleFavorite}
       favoriteIds={favoriteIds}
       onViewDetails={setSelectedProduct}
     />
-    )}
+)}
     
     {selectedProduct && (
-    <ProductDetails product={selectedProduct}
-    />
-    )}
+  <ProductDetails
+    product={selectedProduct}
+    addToCart={addToCart}
+    toggleFavorite={toggleFavorite}
+    isFavorite={favoriteIds.includes(selectedProduct.id)}
+    onBack={() => setSelectedProduct(null)}
+  />
+)}
 
     {activePage === "cart" && (
     <Cart 
@@ -140,7 +145,7 @@ function decreaseQuantity(id: number) {
       increaseQuantity={increaseQuantity}
       decreaseQuantity={decreaseQuantity} 
     />
-    )}
+)}
     {activePage === "favorites" && (
     <Favorites
       products={products}
@@ -148,7 +153,7 @@ function decreaseQuantity(id: number) {
       addToCart={addToCart}
       toggleFavorite={toggleFavorite}
     />
-    )}
+)}
      
   </>  
   
