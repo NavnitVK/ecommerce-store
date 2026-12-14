@@ -7,6 +7,8 @@ import type { CartItem } from "./types/CartItem.js";
 import Favorites from "./components/Favorites.js";
 import { products } from "./data/products.js";
 import ProductDetails from "./components/ProductDetails.js";
+import Categories from "./components/Categories.js";
+import Home from "./components/Home.js";
 
 function App() {
 
@@ -25,6 +27,7 @@ useEffect(() => {
   localStorage.setItem("cart", JSON.stringify(cart));
 }, [cart]);
 const [activePage, setActivePage] = useState("home");
+const [selectedCategory, setSelectedCategory] = useState("all");
 const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
 function toggleFavorite(id: number) {
@@ -116,16 +119,41 @@ function decreaseQuantity(id: number) {
 }
 
   return (
-  <>
-    <h1>My Store</h1>
-    <Header onNavigate={setActivePage} />
+  <div className="store-container">
+
+    <div className="store-brand">
+      <h1>My Store</h1>
+      <p>Your One-Stop Online Shopping Destination</p>
+    </div>
+
+   <Header
+    onNavigate={(page) => {
+      setActivePage(page);
+      setSelectedProduct(null);
+  }}
+  cartCount={cart.reduce((total, item) => total + item.quantity, 0)}
+  favoritesCount={favoriteIds.length}
+  activePage={activePage}
+/>
     {activePage === "home" && !selectedProduct && (
-    <ProductList
-      addToCart={addToCart}
-      toggleFavorite={toggleFavorite}
-      favoriteIds={favoriteIds}
-      onViewDetails={setSelectedProduct}
-    />
+  <Home
+    addToCart={addToCart}
+    toggleFavorite={toggleFavorite}
+    favoriteIds={favoriteIds}
+    onViewDetails={setSelectedProduct}
+    onNavigate={setActivePage}
+  />
+)}
+
+{activePage === "products" && !selectedProduct && (
+  <ProductList
+    addToCart={addToCart}
+    toggleFavorite={toggleFavorite}
+    favoriteIds={favoriteIds}
+    onViewDetails={setSelectedProduct}
+    selectedCategory={selectedCategory}
+    onCategoryChange={setSelectedCategory}
+  />
 )}
     
     {selectedProduct && (
@@ -152,10 +180,21 @@ function decreaseQuantity(id: number) {
       favoriteIds={favoriteIds}
       addToCart={addToCart}
       toggleFavorite={toggleFavorite}
-    />
+      onViewDetails={(product) => {
+      setSelectedProduct(product);
+      setActivePage("home");
+}}
+/>
 )}
-     
-  </>  
+  {activePage === "categories" && (
+  <Categories
+    onSelectCategory={(category) => {
+      setSelectedCategory(category);
+      setActivePage("products");
+}}
+  />
+)}   
+  </div>  
   
   );
 }

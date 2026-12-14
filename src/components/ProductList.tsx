@@ -7,16 +7,19 @@ function ProductList({
   addToCart,
   toggleFavorite,
   favoriteIds,
-  onViewDetails
-  }: {
+  onViewDetails,
+  selectedCategory,
+  onCategoryChange
+}: {
   addToCart: (product: Product, quantity: number) => void;
-  toggleFavorite: (id: number) => void; 
+  toggleFavorite: (id: number) => void;
   favoriteIds: number[];
   onViewDetails: (product: Product) => void;
-  }) {
+  selectedCategory: string;
+  onCategoryChange: (category: string) => void;
+}) {
 
 const [searchTerm, setSearchTerm] = useState("");
-const [selectedCategory, setSelectedCategory] = useState("all");
 const [sortOption, setSortOption] = useState("default");
 
 
@@ -65,8 +68,8 @@ const [sortOption, setSortOption] = useState("default");
     />
     <select
       value={selectedCategory}
-      onChange={(event) => setSelectedCategory(event.target.value)}
-    >
+      onChange={(event) => onCategoryChange(event.target.value)}
+      >
       <option value="all">All</option>
       <option value="Football">Football</option>
       <option value="Rugby">Rugby</option>

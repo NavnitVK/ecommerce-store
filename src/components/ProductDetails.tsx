@@ -16,30 +16,64 @@ function ProductDetails({
   return (
     <div className="product-details">
 
-      <button onClick={onBack}>
+      <button className="back-button" onClick={onBack}>
         ← Back to Products
       </button>
 
-      <img src={product.image} alt={product.name} />
+      <div className="product-details-content">
 
-      <h2>{product.name}</h2>
+        <div className="product-details-image">
+          <img
+          src={product.image}
+          alt={product.name}
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = "/placeholder.svg";
+          }}
+        />
+        </div>
 
-      <h3>${product.price.toFixed(2)}</h3>
+        <div className="product-details-info">
 
-      <p>{product.description}</p>
+          <h2>{product.name}</h2>
 
-      <p>Rating: ⭐ {product.rating}/5</p>
+          <h3 className="details-price">
+            ${product.price.toFixed(2)}
+          </h3>
 
-      <p>Reviews: {product.reviews}</p>
+          <p className="details-description">
+            {product.description}
+          </p>
 
-      <button onClick={() => addToCart(product, 1)}>
-        Add to Cart
-      </button>
+          <p className="details-rating">
+            ⭐ {product.rating}/5
+          </p>
 
-      <button onClick={() => toggleFavorite(product.id)}>
-        {isFavorite ? "♥ Remove from Favorites" : "♡ Add to Favorites"}
-      </button>
+          <p className="details-reviews">
+            Reviews: {product.reviews}
+          </p>
 
+          <div className="details-actions">
+
+            <button
+              className="details-add-to-cart"
+              onClick={() => addToCart(product, 1)}
+            >
+              Add to Cart
+            </button>
+
+            <button
+              className="details-favorite"
+              onClick={() => toggleFavorite(product.id)}
+            >
+              {isFavorite ? "♥ Remove from Favorites" : "♡ Add to Favorites"}
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
     </div>
   );
 }
